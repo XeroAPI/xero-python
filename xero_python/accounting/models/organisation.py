@@ -967,7 +967,7 @@ class Organisation(BaseModel):
     def _class(self):
         """Gets the _class of this Organisation.  # noqa: E501
 
-        Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM)  # noqa: E501
+        Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM). This set may grow over time; treat unrecognised values as valid.  # noqa: E501
 
         :return: The _class of this Organisation.  # noqa: E501
         :rtype: str
@@ -978,45 +978,11 @@ class Organisation(BaseModel):
     def _class(self, _class):
         """Sets the _class of this Organisation.
 
-        Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM)  # noqa: E501
+        Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM). This set may grow over time; treat unrecognised values as valid.  # noqa: E501
 
         :param _class: The _class of this Organisation.  # noqa: E501
         :type: str
         """
-        allowed_values = [
-            "DEMO",
-            "TRIAL",
-            "STARTER",
-            "STANDARD",
-            "PREMIUM",
-            "PREMIUM_20",
-            "PREMIUM_50",
-            "PREMIUM_100",
-            "LEDGER",
-            "GST_CASHBOOK",
-            "NON_GST_CASHBOOK",
-            "ULTIMATE",
-            "LITE",
-            "ULTIMATE_10",
-            "ULTIMATE_20",
-            "ULTIMATE_50",
-            "ULTIMATE_100",
-            "IGNITE",
-            "GROW",
-            "COMPREHENSIVE",
-            "SIMPLE",
-            "BASICLITE",
-            "ULTRA",
-            "None",
-        ]  # noqa: E501
-
-        if _class:
-            if _class not in allowed_values:
-                raise ValueError(
-                    "Invalid value for `_class` ({0}), must be one of {1}".format(  # noqa: E501
-                        _class, allowed_values
-                    )
-                )
 
         self.__class = _class
 

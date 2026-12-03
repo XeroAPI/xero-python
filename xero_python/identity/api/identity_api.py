@@ -21,7 +21,7 @@ except ImportError:
 """
 
 """
-    OpenAPI spec version: 20.1.0
+    OpenAPI spec version: 21.0.0
 """
 
 
