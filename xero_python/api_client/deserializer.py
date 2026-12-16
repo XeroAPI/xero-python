@@ -253,7 +253,10 @@ def deserialize_datetime_ms(data_type, data, model_finder):
         timestamp_s = timestamp_ms / 1000
         return datetime.datetime.fromtimestamp(timestamp_s, tz=tz_info)
     elif DATE_WITH_NO_DAY_RE.match(str(data)):
-        return datetime.datetime.strptime(data + "-01", "%Y-%m-%d")
+        # timezone naive date from Xero API response always in UTC
+        return datetime.datetime.strptime(data + "-01", "%Y-%m-%d").replace(
+            tzinfo=tz.UTC
+        )
     else:
         raise ValueError("Invalid datetime value {!r}".format(data))
 
