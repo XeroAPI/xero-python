@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import time
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from decimal import Decimal
@@ -219,6 +220,23 @@ def test_deserialize_date_ms(data, expected):
     assert result == expected
 
 
+@pytest.mark.skipif(not hasattr(time, "tzset"), reason="time.tzset not available")
+@pytest.mark.parametrize("local_tz", ["UTC", "Pacific/Auckland", "America/New_York"])
+def test_deserialize_date_ms_month_only_ignores_local_timezone(monkeypatch, local_tz):
+    # given a month-only value (as used for budget periods) and a local timezone
+    data_type = "date[ms-format]"
+    monkeypatch.setenv("TZ", local_tz)
+    time.tzset()
+    try:
+        # when deserialize date
+        result = deserialize_date_ms(data_type, "2025-05", model_finder=None)
+    finally:
+        monkeypatch.undo()
+        time.tzset()
+    # then expect first day of the month regardless of local timezone
+    assert result == date(2025, 5, 1)
+
+
 @pytest.mark.parametrize("data", [None, "" "Date(1511827200000)"])
 def test_deserialize_date_ms_error(data):
     # given data type date in MS json format
@@ -306,6 +324,7 @@ def test_deserialize_datetime_error(data):
                 tzinfo=tz.tzoffset(None, timedelta(hours=13)),
             ),
         ),
+        ("2025-05", datetime(2025, 5, 1, tzinfo=tz.UTC)),
     ],
 )
 def test_deserialize_datetime_ms(data, expected):
